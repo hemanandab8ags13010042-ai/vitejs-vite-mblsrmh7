@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" integrity="sha384-JcKb8q3iqJ61gNV9KGb8thSsNjpSL0n8PARn9HuZOnIxN0hoP+VmmDGMN5t9UJ0Z" crossorigin="anonymous" />
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js" integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js" integrity="sha384-9/reFTGAW83EW2RDu2S0VKaIzap3H66lZH81PoYlFhbGU+6BZp6G7niu735Sk7lN" crossorigin="anonymous"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js" integrity="sha384-B4gt1jrGC7Jh4AgTPSdUtOBvfO8shuf57BaghqFfPlYxofvL8/KUEfYiJOMMV+rV" crossorigin="anonymous"></script>
+</head>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Bree+Serif&family=Caveat:wght@400;700&family=Lobster&family=Monoton&family=Open+Sans:ital,wght@0,400;0,700;1,400;1,700&family=Playfair+Display+SC:ital,wght@0,400;0,700;1,700&family=Playfair+Display:ital,wght@0,400;0,700;1,700&family=Roboto:ital,wght@0,400;0,700;1,400;1,700&family=Source+Sans+Pro:ital,wght@0,400;0,700;1,700&family=Work+Sans:ital,wght@0,400;0,700;1,700&display=swap');
+
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 3px;
+}
+
+.ibomma-container {
+    background-color: #141414;
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    color: white;
+    overflow-x: hidden;
+}
+
+
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    height: 70px;
+    background-color: #141414;
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+    z-index: 1000;
+    border-bottom: 1px solid #333;
+    float: right;
+}
+
+
+
+.navbar ul {
+    list-style: none;
+    display: flex;
+    margin-left: 10px;
+
+}
+
+.navbar ul li {
+    margin-right: 25px;
+
+}
+
+.navbar ul li a {
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s ease;
+    font-size: 14px;
+}
+
+.navbar ul li a:hover {
+    color: yellow;
+    float: right;
+}
+
+
+.sections {
+    padding-top: 100px;
+
+    max-width: 1200px;
+    margin: 0 auto;
+
+}
+
+.section-title {
+    font-size: 20px;
+    font-weight: 700;
+    margin: 20px 0 10px 10px;
+}
+
+
+.movie-row {
+    display: flex;
+
+    padding-left: 20px;
+
+    scrollbar-width: thin;
+    scrollbar-color: #888 transparent;
+}
+
+.movie-row::-webkit-scrollbar {
+    height: 8px;
+}
+
+.movie-row::-webkit-scrollbar-thumb {
+    background-color: #888;
+    border-radius: 4px;
+}
+
+
+.movie-card {
+    flex: 0 0 auto;
+    width: 160px;
+    margin-right: 10px;
+    border-radius: 4px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+    background-color: #222;
+}
+
+.movie-card img {
+    width: 100%;
+    display: inline-block;
+    height: 240px;
+
+}
+
+.movie-card:hover {
+    transform: scale(1.1);
+
+}
+
+.food-munch-logo {
+    width: 90px;
+    height: 65px;
+}
+
+.nav-image {
+    height: 70px;
+    width: 70px;
+}
+
+.heading1 {
+    text-align: center;
+    font-size: 30px;
+    font-weight: normal;
+    font-family: "Source Sans Pro", Arial, sans-serif;
+}
+
+.paragraph1 {
+    text-align: center;
+    color: grey;
+}
+
+.home-logo {
+    height: 20px;
+    width: 20px;
+}
+
+body,
+html {
+    height: 90vh;
+    font-family: Arial, sans-serif;
+    background-color: #141414;
+    background-size: cover;
+    color: black;
+}
+
+.login-container {
+    max-width: 400px;
+    margin: 80px auto;
+    background-color: black;
+    padding: 50px;
+    border-radius: 10px;
+
+}
+
+.ibomma-logo {
+    display: block;
+    margin: auto;
+    width: 190px;
+    height: 120px;
+}
+
+h1 {
+    margin-bottom: 30px;
+    font-weight: 700;
+    font-size: 32px;
+}
+
+
+
+
+
+button {
+    width: 100%;
+    background-color: yellow;
+    color: black;
+
+    padding: 16px;
+    font-size: 18px;
+    border-radius: 6px;
+
+    font-weight: bold;
+}
+
+button:hover {
+    background-color: yellow;
+}
+
+.paragraph2 {
+    color: grey;
+    text-align: center;
+}
+
+.footer-bottom {
+    border-top: 20px;
+    padding-top: 20px;
+    text-align: center;
+    color: grey;
+
+    font-size: 14px;
+}
+
+.heading2 {
+    color: white;
+
+
+}
+
+.button1 {
+    background-color: yellow;
+    height: 50px;
+    text-align: center;
+    background-size: cover;
+    color: white;
+}
+
+.movie-inside-container {
+    padding: 40px;
+    margin: 20px;
+}
+
+p {
+    color: grey;
+}
+
+.movie-cards {
+    flex: 0 0 auto;
+    width: 160px;
+    margin-right: 10px;
+    border-radius: 4px;
+    overflow: hidden;
+
+    transition: transform 0.3s ease;
+    background-color: #222;
+}
+
+.movie-cards img {
+    width: 100%;
+    display: inline-block;
+    height: 270px;
+
+}
+
+.movie-cards:hover {
+    transform: scale(1.1);
+
+}
+
+.service {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-color: black;
+    border: 2px;
+    border-radius: 8px;
+    padding-top: 20px;
+    padding-left: 15px;
+    padding-right: 15px;
+    padding-bottom: 20px;
+    max-width: 320px;
+    text-align: center;
+    margin-bottom: 24px;
+    position: relative;
+}
+
+.service-number {
+    width: 125px;
+    height: 40px;
+    background-color: black;
+    background-image: linear-gradient(grey, black);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "Roboto";
+    font-weight: 300;
+    color: #606060;
+    color: yellow;
+    position: absolute;
+    top: -32px;
+    right: -37px;
+}
+
+
+
+.bg-container {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: "Roboto", sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #141414;
+}
+
+.pricing-grid {
+    display: grid;
+
+    gap: 16px;
+}
+
+
+.plan-card {
+    background-color: #000000;
+    color: #ffffff;
+    padding: 24px;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.plan-name {
+    font-size: 24px;
+    margin-bottom: 8px;
+}
+
+.plan-price {
+    font-size: 28px;
+    font-weight: 700;
+    color: yellow;
+    margin-bottom: 8px;
+}
+
+
+
+
+.plan-btn {
+    margin-top: 16px;
+    padding: 10px 16px;
+    border-radius: 4px;
+    border: 1px solid yellow;
+    background-color: transparent;
+    color: yellow;
+    font-weight: 700;
+
+}
+
+
+
+.highlight-btn {
+    background-color: yellow;
+    color: #000000;
+}
+</style>
+
+<body>
+    <div class="ibomma-container">
+        <nav class="navbar">
+            <a class="navbar-brand nav-image" href="#">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTyrfegIDPNG7wtJiEsQRywAk5vUxwNCTZBrg&s" class="food-munch-logo" />
+            </a>
+            <ul>
+                <li onclick="display('section1')"><a href="#home"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS2rNylqjaQbRbvcXG_l8Hdcqj-y3rUtjqNfQ&s" class="home-logo" />Home</a></li>
+                <li onclick="display('section2')"><a href="#movies"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQdvJSyiOXHw_-eJCvnkFsmFT44gDuiSeZYhQ&s" class="home-logo" />Movies</a></li>
+                <li><a href="#my-list"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTpWvB8BpR9AjBODGPXW-zMk_ZuyCo-2UFrqA&s" class="home-logo" />Search</a></li>
+                <li onclick="display('section30')"><a href="#my-list"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRiTtofhyppKj_LGmVCLA67MovYLRM0jgNc4A&s" class="home-logo" />My Plan</a></li>
+            </ul>
+        </nav>
+        <div class="ibomma-container" id="section1">
+            <div class="login-container">
+                <div class="services-container">
+                    <div class="service">
+                        <span class="service-number">MOVIES ADDA</span>
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTyrfegIDPNG7wtJiEsQRywAk5vUxwNCTZBrg&s" alt="Netflix Logo" class="ibomma-logo" />
+                        <p class="paragraph2">100% Telugu Entertainment</p>
+
+                        <button onclick="display('section2')">ENTER</button>
+                        <p class="paragraph2"> <br />Watch MOVIES ADDA movies online in excellent quality.Exclusively designed for MOVIES ADDA.cc.fans</p>
+
+                    </div>
+                    <div class="footer-bottom">
+                        <p>&copy; 2025 MOVIES ADDA.ALL RIGHTS RESERVED.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="sections">
+            <div id="section2">
+                <h2 class="heading1">Where Quality & Clarity Matters</h2>
+                <p class="paragraph1">Watch Telugu Movies in HD, exclusively available on MOVIES ADDA.COM<br />Developed for smartphone, tablets, PC and TV. <br />Beware of Fake Websites and Apps</p>
+                <section class="home">
+                    <h2 class="section-title">Movies</h2>
+                    <div class="movie-row">
+                        <div class="container">
+                            <div class="row">
+
+                                <div class="col-6 col-sm-4 col-md-3 col-lg-3 col-xl-2">
+
+
+                                    <div class="movie-card"><img src="https://cdn.district.in/movies-assets/images/cinema/gallery-328f8890-c45f-11f0-83fd-a1556421d34f.jpg" onclick="display('section4')" />
+
+
+                                    </div>
+                                </div>
+
+                                <div class="col-6 col-sm-4 col-md-3 col-lg-3 col-xl-2">
+                                    <div class="movie-card"><img src="https://images.filmibeat.com/ph-big/2025/09/bison-kaalamadan1758016674_2.jpeg" onclick="display('section5')" /></div>
+                                </div>
+
+                                <div class="col-6 col-sm-4 col-md-3 col-lg-3 col-xl-2">
+                                    <div class="movie-card">
+
+                                        <img src="https://preview.redd.it/dude-second-look-poster-v0-ws8t1tmb740f1.jpeg?width=640&crop=smart&auto=webp&s=a75d3d70a01c6fb3f244dbfab59a6b2452185dd8" onclick="display('section6')" />
+                                    </div>
+                                </div>
+                                <div class="col-6 col-sm-4 col-md-3 col-lg-3 col-xl-2">
+                                    <div class="movie-card"><img src="https://m.media-amazon.com/images/M/MV5BNzUzMmYzMDItY2RlNi00YWI4LTk2NDUtMzNiOTBjMjY0OTkxXkEyXkFqcGc@._V1_.jpg" /></div>
+                                </div>
+                                <div class="col-6 col-sm-4 col-md-3 col-lg-3 col-xl-2">
+                                    <div class="movie-card"><img src="https://filmydice.com/cdn/shop/collections/Announment_Poster_-_KRamp.jpg?v=1761247270" /></div>
+                                </div>
+                                <div class="col-6 col-sm-4 col-md-3 col-lg-3 col-xl-2">
+                                    <div class="movie-card"><img src="https://pbs.twimg.com/media/G5DNkBtbcAApEtx.jpg" /></div>
+                                </div>
+                                <div class="col-6 col-sm-4 col-md-3 col-lg-3 col-xl-2">
+                                    <div class="movie-card"><img src="https://www.deccanchronicle.com/h-upload/2024/09/24/1845111-gyomsn0wiaat79m.webp" /></div>
+                                </div>
+                                <div class="col-6 col-sm-4 col-md-3 col-lg-3 col-xl-2">
+                                    <div class="movie-card"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQXhk2DRr5-iKzeRFTCR4JDhNOKZmXLUJFULw&s" /></div>
+                                </div>
+                                <div class="col-6 col-sm-4 col-md-3 col-lg-3 col-xl-2">
+                                    <div class="movie-card"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ_EwW3Sipcx8H17CxgE_J3eq-B9XNMe7imhw&s" /></div>
+                                </div>
+                                <div class="col-6 col-sm-4 col-md-3 col-lg-3 col-xl-2">
+                                    <div class="movie-card"><img src="https://i.pinimg.com/736x/55/43/8e/55438e773db88638b8392bfdbbc01cfe.jpg" /></div>
+                                </div>
+                                <div class="col-6 col-sm-4 col-md-3 col-lg-3 col-xl-2">
+                                    <div class="movie-card"><img src="https://m.media-amazon.com/images/M/MV5BNmIwYTI3ODItMzRkOS00MzlhLWI4NzQtNDFmOGJhZGJhM2VkXkEyXkFqcGc@._V1_.jpg" /></div>
+                                </div>
+                                <div class="col-6 col-sm-4 col-md-3 col-lg-3 col-xl-2">
+                                    <div class="movie-card"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcScVgAuoAwgWcyYBIFk-55GXJMkXJjOXyPLtA&s" onclick="display('section15')" /></div>
+                                </div>
+                                <div class="col-6 col-sm-4 col-md-3 col-lg-3 col-xl-2">
+                                    <div class="movie-card"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTVUnF65-CO4p-34yDvvEvh7qpDxM6NCwM8aA&s" /></div>
+                                </div>
+                                <div class="col-6 col-sm-4 col-md-3 col-lg-3 col-xl-2">
+                                    <div class="movie-card"><img src="https://images.filmibeat.com/ph-big/2025/10/diesel1759836420_0.jpeg" /></div>
+                                </div>
+
+                                <div class="col-6 col-sm-4 col-md-3 col-lg-3 col-xl-2">
+                                    <div class="movie-card"><img src="https://m.media-amazon.com/images/M/MV5BMDczOWE3N2QtMmE1Ni00Yjk4LWI4Y2YtM2YwMmY0YTczY2M0XkEyXkFqcGc@._V1_.jpg" /></div>
+                                </div>
+                                <div class="col-6 col-sm-4 col-md-3 col-lg-3 col-xl-2">
+                                    <div class="movie-card"><img src="https://assets-in.bmscdn.com/iedb/movies/images/mobile/thumbnail/xlarge/hari-hara-veera-mallu--part-1-sword-vs-spirit-et00308207-1751530343.jpg" /></div>
+                                </div>
+
+                                <div class="col-6 col-sm-4 col-md-3 col-lg-3 col-xl-2">
+                                    <div class="movie-card"><img src="https://www.m9.news/wp-content/uploads/2024/11/nara-lokesh-bhairavam.jpeg" /></div>
+                                </div>
+                                <div class="col-6 col-sm-4 col-md-3 col-lg-3 col-xl-2">
+                                    <div class="movie-card"><img src="https://assets-in.bmscdn.com/iedb/movies/images/mobile/thumbnail/xlarge/little-hearts-et00459285-1756102427.jpg" /></div>
+                                </div>
+                            </div>
+
+
+                </section>
+
+
+                <h2 class="section-title">20's Movies</h2>
+                <div class="movie-row">
+                    <div class="container">
+                        <div class="row">
+                            <div class="col-6 col-sm-4 col-md-3 col-lg-3 col-xl-2">
+                                <div class="movie-card"><img src="https://upload.wikimedia.org/wikipedia/en/thumb/6/67/Businessman_poster.jpg/250px-Businessman_poster.jpg" onclick="display('section26')" /></div>
+                            </div>
+                            <div class="col-6 col-sm-4 col-md-3 col-lg-3 col-xl-2">
+                                <div class="movie-card"><img src="https://upload.wikimedia.org/wikipedia/en/a/aa/Bommarillu_poster.jpg" onclick="display('section24')" /></div>
+                            </div>
+                            <div class="col-6 col-sm-4 col-md-3 col-lg-3 col-xl-2">
+                                <div class="movie-card"><img src="https://media-cache.cinematerial.com/p/500x/iufjwvmv/race-gurram-indian-movie-poster.jpg?v=1456417869" onclick="display('section28')" /></div>
+                            </div>
+                            <div class="col-6 col-sm-4 col-md-3 col-lg-3 col-xl-2">
+                                <div class="movie-card"><img src="https://m.media-amazon.com/images/M/MV5BYjRkOWYyZGQtODA5My00MGIzLWE3MjYtZmIzNzk4NmRmYjUxXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg" /></div>
+                            </div>
+                            <div class="col-6 col-sm-4 col-md-3 col-lg-3 col-xl-2">
+                                <div class="movie-card"><img src="https://m.media-amazon.com/images/S/pv-target-images/49b645054c13a5cb35fef640307ddb640ead24f7e9c636dca510de40d09270ed.jpg" /></div>
+                            </div>
+                            <div class="col-6 col-sm-4 col-md-3 col-lg-3 col-xl-2">
+                                <div class="movie-card"><img src="https://m.media-amazon.com/images/M/MV5BODAzNjE4YWYtOGMxYy00MzNlLTgxMjQtOTgzZmNiNDRiNTk3XkEyXkFqcGc@._V1_.jpg" /></div>
+                            </div>
+
+
+
+                        </div>
+                    </div>
+                </div>
+
+
+                </section>
+
+
+                <h2 class="section-title">Animes</h2>
+                <div class="movie-row">
+                    <div class="container">
+                        <div class="row">
+                            <div class="col-6 col-sm-4 col-md-3 col-lg-3 col-xl-2">
+                                <div class="movie-card"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSLrsET3P7RCoUqeF64yXgCkCgJSfd8-0Bt-g&s" /></div>
+                            </div>
+
+                            <div class="col-6 col-sm-4 col-md-3 col-lg-3 col-xl-2">
+                                <div class="movie-card"><img src="https://play-lh.googleusercontent.com/PRK_COzL19d9ol0xDrjLu08ZSV4lERm3CRzOkiD4HsD1A5NKoSVYBoX3MU3oCqMac31f0qMByxzRUkYPew=w240-h480-rw" /></div>
+                            </div>
+                            <div class="col-6 col-sm-4 col-md-3 col-lg-3 col-xl-2">
+                                <div class="movie-card"><img src="https://images.justwatch.com/poster/99947562/s718/alita-battle-angel.jpg" /></div>
+                            </div>
+                            <div class="col-6 col-sm-4 col-md-3 col-lg-3 col-xl-2">
+                                <div class="movie-card"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcReh1jn8UQEOPFG4ET2HWQGE12jhg_wXi8b8g&s" /></div>
+                            </div>
+                            <div class="col-6 col-sm-4 col-md-3 col-lg-3 col-xl-2">
+                                <div class="movie-card"><img src="https://m.media-amazon.com/images/M/MV5BNTk3MDA1ZjAtNTRhYS00YzNiLTgwOGEtYWRmYTQ3NjA0NTAwXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg" /></div>
+                            </div>
+                            <div class="col-6 col-sm-4 col-md-3 col-lg-3 col-xl-2">
+                                <div class="movie-card"><img src="https://m.media-amazon.com/images/M/MV5BZmQ5NjRmMjctYTFhNC00NGU4LTkxNWYtNDJlNDMzYjNmMjFhXkEyXkFqcGc@._V1_.jpg" /></div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+
+
+                <div class="footer-bottom">
+                    <p>&copy; 2025 MOVIES ADDA.ALL RIGHTS RESERVED.</p>
+                </div>
+
+
+            </div>
+        </div>
+    </div>
+
+    <div id="section4">
+        <div class="movie-inside-container d-flex">
+            <div class="movie-cards ">
+                <img src="https://cdn.district.in/movies-assets/images/cinema/gallery-328f8890-c45f-11f0-83fd-a1556421d34f.jpg" />
+            </div>
+            <div>
+                <h1 class="heading2">
+                    Raju Weds Rambai
+                </h1>
+                <p>Genre:Romance<br />Cast:Akhil Raj Uddemari,Tejaswi Rao</p>
+                <button><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQGThMh42wpU-nqOtAGdv4pv1Hk6QZoybQHeg&s" class="home-logo" />SUBSCRIBE & WATCH</button>
+            </div>
+        </div>
+        <h3 class="heading2">Trailer:</h3>
+        <div class="embed-responsive embed-responsive-16by9">
+
+            <iframe width="320" height="240" class="embed-responsive-item" src="https://www.youtube.com/embed/pfPedy5yFQE" allowfullscreen></iframe>
+        </div>
+    </div>
+    <div id="section5">
+        <div class="movie-inside-container d-flex">
+            <div class="movie-cards">
+                <img src="https://images.filmibeat.com/ph-big/2025/09/bison-kaalamadan1758016674_2.jpeg" />
+            </div>
+
+            <div>
+                <h1 class="heading2">
+                    Bison
+                </h1>
+                <p>Genre:Sports/Action/Drama/Biography<br />Cast:Pasupathy Ameer, Lal, Anupama Parameswaran, </p>
+                <button><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQGThMh42wpU-nqOtAGdv4pv1Hk6QZoybQHeg&s" class="home-logo" />SUBSCRIBE & WATCH</button>
+            </div>
+        </div>
+        <h3 class="heading2">Trailer:</h3>
+        <div class="embed-responsive embed-responsive-16by9">
+
+            <iframe width="320" height="240" class="embed-responsive-item" src="https://www.youtube.com/embed/e5cUvRf3LQc" allowfullscreen></iframe>
+        </div>
+    </div>
+    <div id="section6">
+        <div class="movie-inside-container d-flex">
+            <div class="movie-cards">
+                <img src="https://preview.redd.it/dude-second-look-poster-v0-ws8t1tmb740f1.jpeg?width=640&crop=smart&auto=webp&s=a75d3d70a01c6fb3f244dbfab59a6b2452185dd8" />
+            </div>
+            <div>
+                <h1 class="heading2">
+                    Dude
+                </h1>
+                <p>Genre:Romantic/Drama/Comedy<br />Cast:Pradeep Ranganathan,Mamitha Baiju,Hridhu Haroon, R.Sarathkumar</p>
+                <button><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQGThMh42wpU-nqOtAGdv4pv1Hk6QZoybQHeg&s" class="home-logo" />SUBSCRIBE & WATCH</button>
+            </div>
+        </div>
+        <h3 class="heading2">Trailer:</h3>
+        <div class="embed-responsive embed-responsive-16by9">
+
+            <iframe width="320" height="240" class="embed-responsive-item" src="https://www.youtube.com/embed/Y_40O74GVMk" allowfullscreen></iframe>
+        </div>
+    </div>
+    <div id="section24">
+        <div class="movie-inside-container d-flex">
+            <div class="movie-cards">
+                <img src="https://upload.wikimedia.org/wikipedia/en/a/aa/Bommarillu_poster.jpg" />
+            </div>
+
+            <div>
+                <h1 class="heading2">
+                    Bommarillu
+                </h1>
+                <p>Genre:Romantic/Comedy<br />Cast:Siddharth,Genelia Deshmukh,Prakash Raj</p>
+                <button onclick="display('section25')"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ2QXUgYtbCF_r8H4H0CWWjVn3GMqwZYsxg5A&s" class="home-logo" />WATCH</button>
+            </div>
+        </div>
+        <h3 class="heading2">Trailer:</h3>
+        <div class="embed-responsive embed-responsive-16by9">
+
+            <iframe width="320" height="240" class="embed-responsive-item" src="https://www.youtube.com/embed/KiKE-ezpY3U" allowfullscreen></iframe>
+        </div>
+    </div>
+    <div id="section25">
+        <div class="movie-inside-container d-flex">
+            <div class="embed-responsive embed-responsive-16by9">
+
+                <iframe width="440" height="240" class="embed-responsive-item" src="https://www.youtube.com/embed/cbeSogPPrYA" allowfullscreen></iframe>
+            </div>
+        </div>
+    </div>
+    <div id="section26">
+        <div class="movie-inside-container d-flex">
+            <div class="movie-cards">
+                <img src="https://upload.wikimedia.org/wikipedia/en/thumb/6/67/Businessman_poster.jpg/250px-Businessman_poster.jpg" />
+            </div>
+
+            <div>
+                <h1 class="heading2">
+                    Businessman
+                </h1>
+                <p>Genre:Action/Crime/Thriller<br />Cast: Mahesh Babu,Kajal Aggarwal,Shweta Bharadwaj,Prakash Raj</p>
+                <button onclick="display('section27')"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ2QXUgYtbCF_r8H4H0CWWjVn3GMqwZYsxg5A&s" class="home-logo" />WATCH</button>
+            </div>
+        </div>
+        <h3 class="heading2">Trailer:</h3>
+        <div class="embed-responsive embed-responsive-16by9">
+
+            <iframe width="320" height="240" class="embed-responsive-item" src="https://www.youtube.com/embed/WX5NCPAuPco" allowfullscreen></iframe>
+        </div>
+    </div>
+    <div id="section27">
+        <div class="movie-inside-container d-flex">
+            <div class="embed-responsive embed-responsive-16by9">
+
+                <iframe width="440" height="240" class="embed-responsive-item" src="https://www.youtube.com/embed/oJNVnfZlj7M" allowfullscreen></iframe>
+            </div>
+        </div>
+    </div>
+    <div id="section28">
+        <div class="movie-inside-container d-flex">
+            <div class="movie-cards">
+                <img src="https://media-cache.cinematerial.com/p/500x/iufjwvmv/race-gurram-indian-movie-poster.jpg?v=1456417869" />
+            </div>
+
+            <div>
+                <h1 class="heading2">
+                    Race Gurram
+                </h1>
+                <p>Genre:Comedy/Action/Romance<br />Cast:Allu Arjun, Shruthi Haasan, Prakash Raj</p>
+                <button onclick="display('section29')"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ2QXUgYtbCF_r8H4H0CWWjVn3GMqwZYsxg5A&s" class="home-logo" />WATCH</button>
+            </div>
+        </div>
+        <h3 class="heading2">Trailer:</h3>
+        <div class="embed-responsive embed-responsive-16by9">
+
+            <iframe width="320" height="240" class="embed-responsive-item" src="https://www.youtube.com/embed/Ete2JvsT5Nc" allowfullscreen></iframe>
+        </div>
+    </div>
+    <div id="section29">
+        <div class="movie-inside-container d-flex">
+            <div class="embed-responsive embed-responsive-16by9">
+
+                <iframe width="440" height="240" class="embed-responsive-item" src="https://www.youtube.com/embed/aOk10F3CoC4" allowfullscreen></iframe>
+            </div>
+        </div>
+    </div>
+    <div class="bg-container" id="section30">
+        <div class="pricing-grid">
+            <div class="plan-card basic-plan">
+                <h1 class="plan-name">Pro/720p</h1>
+                <p class="plan-price">$2/year</p>
+
+                <button class="plan-btn highlight-btn">Choose Plan</button>
+            </div>
+
+            <div class="plan-card pro-plan">
+                <h1 class="plan-name">Premium/4K</h1>
+                <p class="plan-price">$4/year</p>
+
+                <button class="plan-btn highlight-btn">Choose Plan</button>
+            </div>
+
+
+        </div>
+    </div>
+
+    <script type=" text/javascript" src="https://d2clawv67efefq.cloudfront.net/ccbp-static-website/js/ccbp-ui-kit.js"></script>
+</body>
+
+</html>
